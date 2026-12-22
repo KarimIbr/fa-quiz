@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financial Accounting practice quiz: chapters 6 to 11</title>
 <meta name="description" content="Practice multiple-choice quiz for Financial Accounting chapters 6 to 11 (IFRS).">
@@ -13,16 +14,29 @@
     --cloth: #1E3A2F; --gold: #D4B45C; --gold-soft: #EBDDA8; --on-cloth: #D7E2DA;
     --paper: #F2F6F0; --ink: #1B2A33; --muted: #586873; --rule: #C6D8CB; --tint: #E4EDE5;
     --ledger: #2B5C4A; --red: #B8372B; --right: #2E7D4F; --right-bg: #DCEEE1; --wrong-bg: #F8E3E0;
+    --sheet: #FFFFFF; --margin-rule: rgba(184, 55, 43, .55); --bubble-line: #8A9AA3; --hover: rgba(43, 92, 74, .08);
+    --btn-bg: #2B5C4A; --btn-fg: #FFFFFF;
     --gutter: 5rem; --numw: 3.3rem; --rule-x: 3.9rem;
     --serif: "Libre Caslon Text", Georgia, serif;
   }
+  /* Dark (default): the same ledger after hours. The cloth cover and gold stay; the paper goes dark. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #101915; --ink: #E2EAE4; --muted: #95A79D; --rule: #2B3D35; --tint: #18261F;
+    --ledger: #86C7A8; --red: #E07A6C; --right: #6FC593; --right-bg: #1C3A2A; --wrong-bg: #3C2321;
+    --sheet: #1D2D26; --margin-rule: rgba(224, 122, 108, .45); --bubble-line: #6B7F75; --hover: rgba(134, 199, 168, .1);
+    --btn-bg: #D4B45C; --btn-fg: #1E3A2F;
+  }
+  .theme-toggle { position: absolute; top: .7rem; right: .9rem; z-index: 3; padding: .35rem .85rem; border-radius: 999px;
+                  font-size: .85rem; font-weight: 500; color: var(--gold-soft); background: rgba(0, 0, 0, .25);
+                  border: 1px solid rgba(212, 180, 92, .45); }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
   .wrap { max-width: 50rem; margin: 0 auto; padding: 0 1.5rem 0 var(--gutter); }
 
   button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: .75rem 1.4rem; cursor: pointer;
-           background: var(--ledger); color: #fff; }
+           background: var(--btn-bg); color: var(--btn-fg); }
   button:hover { filter: brightness(1.1); }
   button:focus-visible { outline: 3px solid #6E9BD1; outline-offset: 3px; }
   button.gold { background: var(--gold); color: var(--cloth); }
@@ -58,7 +72,7 @@
 
   /* Ledger paper with a red double margin rule; numbers live in the margin */
   .paper { position: relative; min-height: 50vh; padding-top: 2.75rem; padding-bottom: 8rem; }
-  .paper::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--rule-x); border-left: 4px double rgba(184, 55, 43, .55); }
+  .paper::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--rule-x); border-left: 4px double var(--margin-rule); }
   h2 { font-family: var(--serif); font-weight: 700; font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .8rem; }
   .paper section > h2:first-child { margin-top: 0; }
   .paper p, .plain { max-width: 40rem; }
@@ -85,11 +99,11 @@
   .mark { display: block; font-family: system-ui, sans-serif; font-size: 1.3rem; line-height: 1.3; }
   .opt { position: relative; display: flex; align-items: flex-start; gap: .8rem; margin: .1rem -.6rem; padding: .45rem .6rem;
          border-radius: 8px; cursor: pointer; }
-  form:not(.done) .opt:hover { background: rgba(43, 92, 74, .08); }
+  form:not(.done) .opt:hover { background: var(--hover); }
   .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-  .bubble { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid #8A9AA3; border-radius: 50%;
+  .bubble { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--bubble-line); border-radius: 50%;
             font-size: .8rem; font-weight: 600; color: var(--muted); transition: background-color .12s, border-color .12s, color .12s; }
-  .opt input:checked + .bubble { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .opt input:checked + .bubble { background: var(--ink); border-color: var(--ink); color: var(--paper); }
   .opt input:focus-visible + .bubble { outline: 3px solid #6E9BD1; outline-offset: 2px; }
   .txt { flex: 1; padding-top: .12rem; }
 
@@ -97,7 +111,7 @@
   .sit { --inset: 1.25rem; margin: 1.75rem 0; padding: 1.2rem var(--inset) .1rem; background: var(--tint); border-radius: 10px; }
   .sit .q:last-child { border-bottom: 0; }
   .sit-head { margin: 0 0 .6rem; font-weight: 600; color: var(--ledger); }
-  .data { overflow-x: auto; padding: .9rem 1.15rem; background: #fff; border-top: 3px solid var(--ledger); border-radius: 0 0 6px 6px; }
+  .data { overflow-x: auto; padding: .9rem 1.15rem; background: var(--sheet); border-top: 3px solid var(--ledger); border-radius: 0 0 6px 6px; }
   .data p { margin: .35rem 0; }
   .data table { border-collapse: collapse; margin: .25rem 0; font-variant-numeric: tabular-nums; }
   .data th, .data td { padding: .3rem .75rem .3rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
@@ -110,14 +124,14 @@
   .is-right .qnum { color: var(--right); }
   .is-wrong .qnum { color: var(--red); }
   .done .opt.correct { background: var(--right-bg); }
-  .done .opt.correct .bubble { background: var(--right); border-color: var(--right); color: #fff; }
-  .done .opt.picked .bubble { background: var(--red); border-color: var(--red); color: #fff; }
+  .done .opt.correct .bubble { background: var(--right); border-color: var(--right); color: var(--paper); }
+  .done .opt.picked .bubble { background: var(--red); border-color: var(--red); color: var(--paper); }
   .opt.picked .txt { color: var(--muted); text-decoration: line-through 2px var(--red); }
   .tag { margin-left: auto; padding: .2rem 0 0 .75rem; font-size: .8rem; font-weight: 600; white-space: nowrap; }
   .correct .tag { color: var(--right); }
   .picked .tag { color: var(--red); }
   .note { margin: .5rem 0 0; font-weight: 600; color: var(--red); }
-  .why { margin: .85rem 0 0; padding: .75rem 1rem; background: #fff; border-left: 3px solid var(--ledger); border-radius: 0 6px 6px 0; font-size: .95rem; }
+  .why { margin: .85rem 0 0; padding: .75rem 1rem; background: var(--sheet); border-left: 3px solid var(--ledger); border-radius: 0 6px 6px 0; font-size: .95rem; }
 
   #bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; }
   .track { height: 4px; background: rgba(255, 255, 255, .12); }
@@ -131,6 +145,7 @@
     .wrap { padding-right: 1rem; }
     .cover .wrap { padding-top: 2.75rem; padding-bottom: 2.75rem; }
     .label { padding: 1.1rem 1.3rem 1rem; }
+    .spine .wrap { padding-right: 8rem; }
     .sit { --inset: .8rem; }
     .opt { flex-wrap: wrap; }
     .tag { flex-basis: 100%; margin-left: 2.55rem; padding: 0; }
@@ -144,6 +159,7 @@
 </style>
 </head>
 <body>
+<button type="button" class="theme-toggle" id="theme"></button>
 
 <header class="cloth cover" data-view="landing">
   <div class="wrap">
@@ -345,6 +361,19 @@
     form.replaceChildren();
     show('landing');
   }
+
+  // Dark is the default; a visitor's choice is remembered in localStorage.
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
+  function labelTheme() {
+    $('#theme').textContent = isDark() ? '☀ Light mode' : '☾ Dark mode';
+    $('#theme').setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  $('#theme').addEventListener('click', () => {
+    document.documentElement.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch (e) {}
+    labelTheme();
+  });
+  labelTheme();
 
   document.querySelectorAll('.start').forEach(b => b.addEventListener('click', start));
   $('#submit').addEventListener('click', submit);
