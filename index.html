@@ -4,109 +4,175 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financial Accounting practice quiz: chapters 6 to 11</title>
+<meta name="description" content="Practice multiple-choice quiz for Financial Accounting chapters 6 to 11 (IFRS).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #EEF3EC; --sheet: #FFFFFF; --rule: #C9DCCB; --ink: #1D2B3A; --muted: #55656F;
-    --ledger: #2F5D50; --right: #2E7D4F; --right-bg: #E3F1E7; --wrong: #B3261E; --wrong-bg: #FBE9E7;
+    --cloth: #1E3A2F; --gold: #D4B45C; --gold-soft: #EBDDA8; --on-cloth: #D7E2DA;
+    --paper: #F2F6F0; --ink: #1B2A33; --muted: #586873; --rule: #C6D8CB; --tint: #E4EDE5;
+    --ledger: #2B5C4A; --red: #B8372B; --right: #2E7D4F; --right-bg: #DCEEE1; --wrong-bg: #F8E3E0;
+    --gutter: 5rem; --numw: 3.3rem; --rule-x: 3.9rem;
+    --serif: "Libre Caslon Text", Georgia, serif;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
-  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 7rem; }
-  h1 { font-size: 2rem; line-height: 1.2; font-weight: 600; margin: 0 0 .6rem; }
-  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 38rem; }
-  .small { font-size: .9rem; color: var(--muted); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+  .wrap { max-width: 50rem; margin: 0 auto; padding: 0 1.5rem 0 var(--gutter); }
 
-  /* Landing page */
-  h2 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; margin: 2.25rem 0 .6rem; }
-  #intro p, #intro ul { max-width: 40rem; }
-  #intro ul { padding-left: 1.2rem; margin: 0; }
-  #intro ul li { margin: .4rem 0; }
-  .chapters { list-style: none; padding: 0; margin: 0; max-width: 40rem; background: var(--sheet); border-radius: 8px; }
-  .chapters li { display: flex; gap: 1rem; padding: .55rem 1.1rem; border-bottom: 1px solid var(--rule); }
-  .chapters li:last-child { border-bottom: 0; }
-  .chapters b { min-width: 1.4rem; text-align: right; color: var(--ledger); font-variant-numeric: tabular-nums; }
-  .big { font-size: 1.1rem; padding: .9rem 1.9rem; margin: 1.5rem 0 3rem; }
-
-  button { font: inherit; font-weight: 600; border: 0; border-radius: 6px; padding: .7rem 1.3rem; cursor: pointer;
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: .75rem 1.4rem; cursor: pointer;
            background: var(--ledger); color: #fff; }
-  button:hover { filter: brightness(1.12); }
-  button:focus-visible, .opt:focus-within { outline: 3px solid #6E9BD1; outline-offset: 2px; }
+  button:hover { filter: brightness(1.1); }
+  button:focus-visible { outline: 3px solid #6E9BD1; outline-offset: 3px; }
+  button.gold { background: var(--gold); color: var(--cloth); }
+  button.secondary { background: transparent; color: var(--ledger); box-shadow: inset 0 0 0 2px var(--ledger); }
+  .big { font-size: 1.1rem; padding: .9rem 2rem; }
 
-  /* Questions */
-  .q { background: var(--sheet); border: 0; border-left: 4px solid transparent; border-radius: 8px;
-       padding: 1.1rem 1.25rem 1rem; margin: 0 0 1rem; min-width: 0; }
-  .q legend { float: left; width: 100%; padding: 0 0 .6rem 2.1rem; position: relative; font-weight: 500; }
+  /* Ledger-book cloth: the landing cover, the quiz spine and the results band */
+  .cloth { color: var(--on-cloth); background-color: var(--cloth);
+           background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px),
+                             repeating-linear-gradient(-45deg, rgba(0,0,0,.09) 0 1px, transparent 1px 4px); }
+  .cover .wrap { padding-top: 4.5rem; padding-bottom: 3.75rem; }
+  .label { display: inline-block; border: 5px double var(--gold); padding: 1.5rem 2.1rem 1.35rem; margin: 0 0 2rem; }
+  .label h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 6.5vw, 3.7rem); line-height: 1.05; color: var(--gold); margin: 0; }
+  .label p { margin: .6rem 0 0; color: var(--gold-soft); font-weight: 500; letter-spacing: .02em; }
+  .cover-lede { max-width: 33rem; margin: 0 0 2rem; font-size: 1.08rem; }
+
+  .spine .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding-top: .9rem; padding-bottom: .9rem; }
+  .spine b { font-family: var(--serif); font-size: 1.2rem; color: var(--gold); }
+  .spine span { color: var(--gold-soft); font-size: .92rem; }
+
+  #score .wrap { padding-top: 3rem; padding-bottom: 3rem; }
+  #score p { margin: 0; }
+  .score-label { color: var(--gold-soft); font-weight: 500; }
+  .total { margin: .35rem 0 0 !important; line-height: 1; }
+  .total .num { position: relative; display: inline-block; padding-bottom: .14em; font-family: var(--serif); font-weight: 700;
+                font-size: clamp(4.2rem, 15vw, 6.8rem); color: var(--gold); }
+  .total .num::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+                       border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
+                       transform-origin: left; animation: rule-off .7s ease-out .25s both; }
+  @keyframes rule-off { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .total .outof { margin-left: .7rem; font-family: var(--serif); font-size: 1.7rem; color: var(--gold-soft); }
+  #detail { margin-top: 1.1rem !important; font-size: 1.1rem; }
+
+  /* Ledger paper with a red double margin rule; numbers live in the margin */
+  .paper { position: relative; min-height: 50vh; padding-top: 2.75rem; padding-bottom: 8rem; }
+  .paper::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--rule-x); border-left: 4px double rgba(184, 55, 43, .55); }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .8rem; }
+  .paper section > h2:first-child { margin-top: 0; }
+  .paper p, .plain { max-width: 40rem; }
+  .plain { padding-left: 1.2rem; margin: 0; }
+  .plain li { margin: .45rem 0; }
+  .plain li::marker { color: var(--ledger); }
+  .small { font-size: .92rem; color: var(--muted); }
+  #intro .big { margin-top: 1.25rem; }
+
+  .ledger-list { list-style: none; margin: 0; padding: 0; max-width: 40rem; border-top: 2px solid var(--ledger); }
+  .ledger-list li { position: relative; display: flex; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+  .ledger-list b { position: absolute; left: calc(-1 * var(--gutter)); width: var(--numw); text-align: right;
+                   font-family: var(--serif); color: var(--ledger); }
+  .ledger-list .n { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ledger-list .total-row { border-bottom: 0; font-weight: 600; }
+  .ledger-list .total-row .n { border-bottom: 4px double var(--ink); }
+
+  /* Questions: ruled entries, not cards */
+  .q { position: relative; min-width: 0; margin: 0; padding: 1.5rem 0 1.3rem; border: 0; border-bottom: 1px solid var(--rule); }
+  .q legend { float: left; width: 100%; padding: 0 0 .8rem; font-weight: 500; font-size: 1.05rem; }
   .q legend + * { clear: both; }
-  .num { position: absolute; left: 0; color: var(--ledger); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .opt { display: flex; gap: .65rem; align-items: flex-start; padding: .5rem .7rem; border-radius: 6px; margin: .1rem 0; cursor: pointer; }
-  form:not(.done) .opt:hover { background: var(--paper); }
-  .opt input { margin: .3rem 0 0; accent-color: var(--ledger); flex: none; }
-  .opt .txt { flex: 1; }
+  .qnum { position: absolute; left: calc(-1 * (var(--gutter) + var(--inset, 0rem))); width: var(--numw); text-align: right;
+          font-family: var(--serif); font-weight: 700; color: var(--muted); }
+  .mark { display: block; font-family: system-ui, sans-serif; font-size: 1.3rem; line-height: 1.3; }
+  .opt { position: relative; display: flex; align-items: flex-start; gap: .8rem; margin: .1rem -.6rem; padding: .45rem .6rem;
+         border-radius: 8px; cursor: pointer; }
+  form:not(.done) .opt:hover { background: rgba(43, 92, 74, .08); }
+  .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .bubble { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid #8A9AA3; border-radius: 50%;
+            font-size: .8rem; font-weight: 600; color: var(--muted); transition: background-color .12s, border-color .12s, color .12s; }
+  .opt input:checked + .bubble { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .opt input:focus-visible + .bubble { outline: 3px solid #6E9BD1; outline-offset: 2px; }
+  .txt { flex: 1; padding-top: .12rem; }
 
-  /* Situations: data table joined to its two questions by a left rule */
-  .sit { border-left: 3px solid var(--rule); padding-left: 1rem; margin: 2rem 0 1.5rem; }
-  .sit-head { font-weight: 600; color: var(--ledger); margin: 0 0 .5rem; }
-  .data { background: var(--sheet); border-top: 3px solid var(--ledger); border-radius: 0 0 8px 8px;
-          padding: .9rem 1.25rem; margin: 0 0 1rem; overflow-x: auto; }
+  /* Situations: one set of figures for two questions */
+  .sit { --inset: 1.25rem; margin: 1.75rem 0; padding: 1.2rem var(--inset) .1rem; background: var(--tint); border-radius: 10px; }
+  .sit .q:last-child { border-bottom: 0; }
+  .sit-head { margin: 0 0 .6rem; font-weight: 600; color: var(--ledger); }
+  .data { overflow-x: auto; padding: .9rem 1.15rem; background: #fff; border-top: 3px solid var(--ledger); border-radius: 0 0 6px 6px; }
   .data p { margin: .35rem 0; }
-  .data table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: .25rem 0; }
-  .data th, .data td { padding: .3rem .75rem .3rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-  .data th { font-weight: 600; }
+  .data table { border-collapse: collapse; margin: .25rem 0; font-variant-numeric: tabular-nums; }
+  .data th, .data td { padding: .3rem .75rem .3rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .data th { font-weight: 600; border-bottom: 2px solid var(--ledger); }
   .data .n { text-align: right; padding-left: 1.25rem; white-space: nowrap; }
   .data th.n { white-space: normal; }
 
-  /* Review */
+  /* Review: graded like a corrected ledger */
   .done .opt { cursor: default; }
-  .done .q.is-right { border-left-color: var(--right); }
-  .done .q.is-wrong { border-left-color: var(--wrong); }
-  .opt.correct { background: var(--right-bg); }
-  .opt.picked { background: var(--wrong-bg); }
-  .tag { font-size: .8rem; font-weight: 600; white-space: nowrap; margin-top: .2rem; }
+  .is-right .qnum { color: var(--right); }
+  .is-wrong .qnum { color: var(--red); }
+  .done .opt.correct { background: var(--right-bg); }
+  .done .opt.correct .bubble { background: var(--right); border-color: var(--right); color: #fff; }
+  .done .opt.picked .bubble { background: var(--red); border-color: var(--red); color: #fff; }
+  .opt.picked .txt { color: var(--muted); text-decoration: line-through 2px var(--red); }
+  .tag { margin-left: auto; padding: .2rem 0 0 .75rem; font-size: .8rem; font-weight: 600; white-space: nowrap; }
   .correct .tag { color: var(--right); }
-  .picked .tag { color: var(--wrong); }
-  .note { color: var(--wrong); font-weight: 600; margin: .4rem 0 0; }
-  .why { margin: .75rem 0 0; padding: .7rem .9rem; background: var(--paper); border-radius: 6px; font-size: .95rem; }
+  .picked .tag { color: var(--red); }
+  .note { margin: .5rem 0 0; font-weight: 600; color: var(--red); }
+  .why { margin: .85rem 0 0; padding: .75rem 1rem; background: #fff; border-left: 3px solid var(--ledger); border-radius: 0 6px 6px 0; font-size: .95rem; }
 
-  /* Score: a ledger total, double-underlined */
-  #score { background: var(--sheet); border-radius: 8px; padding: 1.5rem 1.5rem 1.75rem; margin: 0 0 2rem; }
-  #score p { margin: 0; }
-  .total { font-size: 3.6rem; font-weight: 600; line-height: 1.1; margin: .2rem 0 1rem !important; font-variant-numeric: tabular-nums; }
-  .total span { border-bottom: 6px double var(--ink); padding-bottom: .05em; }
-  .total small { font-size: .45em; font-weight: 500; color: var(--muted); }
-  #detail { margin-bottom: 1.25rem !important; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; }
+  .track { height: 4px; background: rgba(255, 255, 255, .12); }
+  #prog { display: block; width: 0; height: 100%; background: var(--gold); transition: width .25s; }
+  #bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: .7rem; padding-bottom: .7rem; }
+  #end { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
 
-  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; }
-  #bar div { max-width: 46rem; margin: 0 auto; padding: .7rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  #bar button { background: #fff; color: var(--ink); }
-  #end { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
-  button.secondary { background: transparent; color: var(--ledger); box-shadow: inset 0 0 0 2px var(--ledger); }
-
-  @media (max-width: 540px) {
+  @media (max-width: 560px) {
+    :root { --gutter: 3rem; --numw: 1.8rem; --rule-x: 2.2rem; }
     body { font-size: 16px; }
-    h1 { font-size: 1.6rem; }
-    .q { padding: 1rem .9rem .8rem; }
-    .sit { padding-left: .6rem; }
+    .wrap { padding-right: 1rem; }
+    .cover .wrap { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+    .label { padding: 1.1rem 1.3rem 1rem; }
+    .sit { --inset: .8rem; }
+    .opt { flex-wrap: wrap; }
+    .tag { flex-basis: 100%; margin-left: 2.55rem; padding: 0; }
     .data { padding: .8rem .75rem; font-size: .85rem; }
     .data th, .data td { padding-right: .3rem; }
     .data .n { padding-left: .5rem; }
-    .total { font-size: 3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
-<main>
-  <h1>Financial Accounting practice quiz</h1>
 
-  <section id="intro">
-    <p class="lede">Practise for the Financial Accounting exam with the same kind of multiple-choice questions
-      the book uses in its end-of-chapter Quick Check. Every quiz is a new random set of 40 questions.</p>
+<header class="cloth cover" data-view="landing">
+  <div class="wrap">
+    <div class="label">
+      <h1>Financial Accounting</h1>
+      <p>Practice quiz, chapters 6 to 11</p>
+    </div>
+    <p class="cover-lede">Multiple-choice practice in the style of the book's end-of-chapter Quick Check.
+      Every quiz is a new random set of 40 questions.</p>
+    <button type="button" class="start gold big">Start a quiz</button>
+  </div>
+</header>
 
+<header class="cloth spine" data-view="quiz" hidden>
+  <div class="wrap"><b>Financial Accounting</b><span>Practice quiz, chapters 6 to 11</span></div>
+</header>
+
+<section class="cloth" id="score" data-view="results" hidden aria-live="polite">
+  <div class="wrap">
+    <p class="score-label">Your score</p>
+    <p class="total"><span class="num" id="total"></span><span class="outof">/ 20</span></p>
+    <p id="detail"></p>
+  </div>
+</section>
+
+<main class="wrap paper">
+  <section id="intro" data-view="landing">
     <h2>What it covers</h2>
-    <ol class="chapters">
+    <ol class="ledger-list">
       <li><b>6</b> Inventory and merchandising operations</li>
       <li><b>7</b> PPE and intangibles</li>
       <li><b>8</b> Investments</li>
@@ -116,11 +182,11 @@
     </ol>
 
     <h2>How a quiz works</h2>
-    <ul>
+    <ul class="plain">
       <li>40 questions: 20 stand on their own, and 20 come in pairs, where a short case gives you a set of figures and asks two questions about it.</li>
       <li>Each question has four options and one right answer.</li>
       <li>Each question is worth half a mark, so the quiz is out of 20. Questions you leave blank count as wrong.</li>
-      <li>When you submit, you get your score and the full answer sheet. Wrong answers are marked in red, with the correct answer and a short explanation of how to get it.</li>
+      <li>When you submit, you get your score, a breakdown by chapter and the full answer sheet. Wrong answers are marked in red, with the correct answer and a short explanation of how to get it.</li>
     </ul>
 
     <h2>How the questions are made</h2>
@@ -137,22 +203,24 @@
     <button type="button" class="start big">Start a quiz</button>
   </section>
 
-  <section id="score" hidden aria-live="polite">
-    <p>Your score</p>
-    <p class="total"><span id="total"></span> <small>/ 20</small></p>
-    <p id="detail"></p>
+  <section data-view="results" hidden>
+    <h2>By chapter</h2>
+    <ol class="ledger-list" id="by-chapter"></ol>
+    <h2>Answer sheet</h2>
+    <p>Wrong answers are marked in red, with the correct answer and a short explanation.</p>
   </section>
 
-  <form id="quiz" hidden></form>
+  <form id="quiz" data-view="quiz results" hidden></form>
 
-  <div id="end" hidden>
+  <div id="end" data-view="results" hidden>
     <button type="button" class="secondary" id="end-quiz">End quiz</button>
     <button type="button" class="start">Take a new quiz</button>
   </div>
 </main>
 
-<div id="bar" hidden>
-  <div><span id="count"></span><button type="button" id="submit">Submit answers</button></div>
+<div id="bar" class="cloth" data-view="quiz" hidden>
+  <div class="track"><i id="prog"></i></div>
+  <div class="wrap"><span id="count"></span><button type="button" class="gold" id="submit">Submit answers</button></div>
 </div>
 
 <script>window.QUESTIONS = [];</script>
@@ -164,6 +232,8 @@
 <script src="questions/ch11.js"></script>
 <script src="quiz.js"></script>
 <script>
+  const CHAPTERS = { 6: 'Inventory and merchandising operations', 7: 'PPE and intangibles', 8: 'Investments',
+                     9: 'Liabilities', 10: "Shareholders' equity", 11: 'Cash flows' };
   const $ = s => document.querySelector(s);
   const form = $('#quiz');
   let qs = [];
@@ -175,17 +245,23 @@
     return e;
   }
 
+  // Each element lists the views it belongs to in data-view: landing, quiz or results.
+  function show(view) {
+    document.querySelectorAll('[data-view]').forEach(x => (x.hidden = !x.dataset.view.split(' ').includes(view)));
+    window.scrollTo(0, 0);
+  }
+
   function card(q, i) {
     const c = el('fieldset', 'q');
     c.dataset.i = i;
     const legend = el('legend');
-    legend.append(el('span', 'num', i + 1), el('span', null, q.q));
+    legend.append(el('span', 'qnum', i + 1), q.q);
     c.append(legend);
     q.o.forEach((text, k) => {
       const lab = el('label', 'opt');
       const inp = el('input');
       inp.type = 'radio'; inp.name = 'q' + i; inp.value = k;
-      lab.append(inp, el('span', 'txt', text));
+      lab.append(inp, el('span', 'bubble', 'ABCD'[k]), el('span', 'txt', text));
       c.append(lab);
     });
     return c;
@@ -207,14 +283,14 @@
       it.qs.forEach(q => box.append(card(q, n++)));
       form.append(box);
     }
-    $('#intro').hidden = $('#score').hidden = $('#end').hidden = true;
-    form.hidden = $('#bar').hidden = false;
     updateCount();
-    window.scrollTo(0, 0);
+    show('quiz');
   }
 
   function updateCount() {
-    $('#count').textContent = `${form.querySelectorAll('input:checked').length} of ${qs.length} answered`;
+    const done = form.querySelectorAll('input:checked').length;
+    $('#count').textContent = `${done} of ${qs.length} answered`;
+    $('#prog').style.width = (100 * done / qs.length) + '%';
   }
 
   function submit() {
@@ -226,12 +302,17 @@
     if (blanks && !confirm(`You left ${blanks} question${blanks > 1 ? 's' : ''} unanswered. Unanswered questions count as wrong. Submit anyway?`)) return;
 
     let right = 0;
+    const byCh = {};
     qs.forEach((q, i) => {
       const c = form.querySelector(`[data-i="${i}"]`);
       const opts = c.querySelectorAll('.opt');
       const ok = picks[i] === q.a;
       if (ok) right++;
+      const t = (byCh[q.ch] ||= [0, 0]);
+      t[1]++;
+      if (ok) t[0]++;
       c.classList.add(ok ? 'is-right' : 'is-wrong');
+      c.querySelector('.qnum').append(el('span', 'mark', ok ? '✓' : '✗'));
       opts[q.a].classList.add('correct');
       opts[q.a].append(el('span', 'tag', ok ? 'Your answer' : 'Correct answer'));
       if (ok) return;
@@ -242,26 +323,32 @@
       c.append(why);
     });
 
+    const list = $('#by-chapter');
+    list.replaceChildren();
+    for (const ch in byCh) {
+      const li = el('li');
+      li.append(el('b', null, ch), CHAPTERS[ch], el('span', 'n', `${byCh[ch][0]} of ${byCh[ch][1]}`));
+      list.append(li);
+    }
+    const total = el('li', 'total-row');
+    total.append('Total', el('span', 'n', `${right} of ${qs.length}`));
+    list.append(total);
+
     form.querySelectorAll('input').forEach(x => (x.disabled = true));
     form.classList.add('done');
     $('#total').textContent = String(right / 2);
-    $('#detail').textContent = `${right} of ${qs.length} correct. Your answer sheet is below: wrong answers are marked in red, with the correct answer and a short explanation.`;
-    $('#score').hidden = $('#end').hidden = false;
-    $('#bar').hidden = true;
-    window.scrollTo(0, 0);
+    $('#detail').textContent = `${right} of ${qs.length} questions correct`;
+    show('results');
   }
 
-  // End quiz: back to the landing page.
   function endQuiz() {
     form.replaceChildren();
-    form.hidden = $('#score').hidden = $('#end').hidden = $('#bar').hidden = true;
-    $('#intro').hidden = false;
-    window.scrollTo(0, 0);
+    show('landing');
   }
 
   document.querySelectorAll('.start').forEach(b => b.addEventListener('click', start));
-  $('#end-quiz').addEventListener('click', endQuiz);
   $('#submit').addEventListener('click', submit);
+  $('#end-quiz').addEventListener('click', endQuiz);
   form.addEventListener('change', updateCount);
 </script>
 </body>

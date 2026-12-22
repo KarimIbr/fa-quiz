@@ -83,9 +83,12 @@ QUESTIONS.push(
   // Situations
   { ch: 10,
     s: `<p>Delta Co. has the following account balances at June 30:</p>
-        <table><tr><td>Dividends payable</td><td class="n">$9,000</td><td>Cash</td><td class="n">$70,000</td></tr>
-        <tr><td>Preference shares, $100 par</td><td class="n">200,000</td><td>Ordinary shares, $2 par</td><td class="n">480,000</td></tr>
-        <tr><td>Share premium, ordinary</td><td class="n">90,000</td><td>Retained earnings</td><td class="n">260,000</td></tr></table>`,
+        <table><tr><td>Dividends payable</td><td class="n">$9,000</td></tr>
+        <tr><td>Preference shares, $100 par</td><td class="n">200,000</td></tr>
+        <tr><td>Share premium, ordinary</td><td class="n">90,000</td></tr>
+        <tr><td>Cash</td><td class="n">70,000</td></tr>
+        <tr><td>Ordinary shares, $2 par</td><td class="n">480,000</td></tr>
+        <tr><td>Retained earnings</td><td class="n">260,000</td></tr></table>`,
     qs: [
       { q: "How many ordinary shares has Delta issued?",
         o: ["240,000", "480,000", "285,000", "2,000"],

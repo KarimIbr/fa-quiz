@@ -20,7 +20,7 @@ function shuffleOptions(q) {
 function buildQuiz(bank, singles = 20, situations = 10) {
   const s = shuffle(bank.filter(x => !x.s)).slice(0, singles).map(shuffleOptions);
   const t = shuffle(bank.filter(x => x.s)).slice(0, situations)
-    .map(x => ({ ...x, qs: x.qs.map(shuffleOptions) }));
+    .map(x => ({ ...x, qs: x.qs.map(q => shuffleOptions({ ...q, ch: x.ch })) }));
   return shuffle(s.concat(t));
 }
 

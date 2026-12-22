@@ -83,11 +83,16 @@ QUESTIONS.push(
   // Situations
   { ch: 11,
     s: `<p>Nordic Supply Ltd reports the following for the year:</p>
-        <table><tr><td>Net income</td><td class="n">$70,000</td><td>Acquisition of equipment</td><td class="n">$50,000</td></tr>
-        <tr><td>Depreciation expense</td><td class="n">15,000</td><td>Proceeds from sale of equipment</td><td class="n">22,000</td></tr>
-        <tr><td>Increase in accounts receivable</td><td class="n">12,000</td><td>Loss on sale of equipment</td><td class="n">6,000</td></tr>
-        <tr><td>Decrease in inventories</td><td class="n">5,000</td><td>Collection of long-term note receivable</td><td class="n">9,000</td></tr>
-        <tr><td>Increase in accounts payable</td><td class="n">8,000</td><td>Payment of dividends</td><td class="n">10,000</td></tr></table>`,
+        <table><tr><td>Net income</td><td class="n">$70,000</td></tr>
+        <tr><td>Depreciation expense</td><td class="n">15,000</td></tr>
+        <tr><td>Increase in accounts receivable</td><td class="n">12,000</td></tr>
+        <tr><td>Decrease in inventories</td><td class="n">5,000</td></tr>
+        <tr><td>Increase in accounts payable</td><td class="n">8,000</td></tr>
+        <tr><td>Acquisition of equipment</td><td class="n">50,000</td></tr>
+        <tr><td>Proceeds from sale of equipment</td><td class="n">22,000</td></tr>
+        <tr><td>Loss on sale of equipment</td><td class="n">6,000</td></tr>
+        <tr><td>Collection of long-term note receivable</td><td class="n">9,000</td></tr>
+        <tr><td>Payment of dividends</td><td class="n">10,000</td></tr></table>`,
     qs: [
       { q: "Under the indirect method, net cash provided by operating activities is",
         o: ["$80,000", "$92,000", "$116,000", "$86,000"],
@@ -99,10 +104,14 @@ QUESTIONS.push(
 
   { ch: 11,
     s: `<p>Orchard Ltd reports these transactions for the year:</p>
-        <table><tr><td>Payment of dividends</td><td class="n">$8,000</td><td>Purchase of treasury shares</td><td class="n">$6,000</td></tr>
-        <tr><td>Issue of ordinary shares</td><td class="n">40,000</td><td>New long-term borrowing</td><td class="n">20,000</td></tr>
-        <tr><td>Repayment of long-term debt</td><td class="n">35,000</td><td>Proceeds from sale of land</td><td class="n">60,000</td></tr>
-        <tr><td>Gain on sale of land</td><td class="n">12,000</td><td>Purchase of long-term investment</td><td class="n">15,000</td></tr></table>`,
+        <table><tr><td>Payment of dividends</td><td class="n">$8,000</td></tr>
+        <tr><td>Issue of ordinary shares</td><td class="n">40,000</td></tr>
+        <tr><td>Repayment of long-term debt</td><td class="n">35,000</td></tr>
+        <tr><td>Gain on sale of land</td><td class="n">12,000</td></tr>
+        <tr><td>Purchase of treasury shares</td><td class="n">6,000</td></tr>
+        <tr><td>New long-term borrowing</td><td class="n">20,000</td></tr>
+        <tr><td>Proceeds from sale of land</td><td class="n">60,000</td></tr>
+        <tr><td>Purchase of long-term investment</td><td class="n">15,000</td></tr></table>`,
     qs: [
       { q: "Net cash provided by (used for) financing activities is",
         o: ["$19,000", "$(9,000)", "$23,000", "$11,000"],
