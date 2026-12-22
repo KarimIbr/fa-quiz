@@ -20,6 +20,17 @@
   .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 38rem; }
   .small { font-size: .9rem; color: var(--muted); }
 
+  /* Landing page */
+  h2 { font-size: 1.2rem; line-height: 1.3; font-weight: 600; margin: 2.25rem 0 .6rem; }
+  #intro p, #intro ul { max-width: 40rem; }
+  #intro ul { padding-left: 1.2rem; margin: 0; }
+  #intro ul li { margin: .4rem 0; }
+  .chapters { list-style: none; padding: 0; margin: 0; max-width: 40rem; background: var(--sheet); border-radius: 8px; }
+  .chapters li { display: flex; gap: 1rem; padding: .55rem 1.1rem; border-bottom: 1px solid var(--rule); }
+  .chapters li:last-child { border-bottom: 0; }
+  .chapters b { min-width: 1.4rem; text-align: right; color: var(--ledger); font-variant-numeric: tabular-nums; }
+  .big { font-size: 1.1rem; padding: .9rem 1.9rem; margin: 1.5rem 0 3rem; }
+
   button { font: inherit; font-weight: 600; border: 0; border-radius: 6px; padding: .7rem 1.3rem; cursor: pointer;
            background: var(--ledger); color: #fff; }
   button:hover { filter: brightness(1.12); }
@@ -71,7 +82,8 @@
   #bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; }
   #bar div { max-width: 46rem; margin: 0 auto; padding: .7rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   #bar button { background: #fff; color: var(--ink); }
-  #end { margin-top: 2rem; }
+  #end { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+  button.secondary { background: transparent; color: var(--ledger); box-shadow: inset 0 0 0 2px var(--ledger); }
 
   @media (max-width: 540px) {
     body { font-size: 16px; }
@@ -90,24 +102,53 @@
   <h1>Financial Accounting practice quiz</h1>
 
   <section id="intro">
-    <p class="lede">40 multiple-choice questions drawn at random from a bank of 200, covering chapters 6 to 11:
-      inventory, PPE and intangibles, investments, liabilities, shareholders' equity and cash flows.
-      Twenty questions come in pairs that share one set of figures. Each question is worth half a mark, out of 20.</p>
-    <button type="button" class="start">Start a quiz</button>
-    <p class="small">Written in the style of the end-of-chapter Quick Check questions in <i>Financial Accounting</i>,
-      12th Global Edition (IFRS). Every quiz is a new random draw.</p>
+    <p class="lede">Practise for the Financial Accounting exam with the same kind of multiple-choice questions
+      the book uses in its end-of-chapter Quick Check. Every quiz is a new random set of 40 questions.</p>
+
+    <h2>What it covers</h2>
+    <ol class="chapters">
+      <li><b>6</b> Inventory and merchandising operations</li>
+      <li><b>7</b> PPE and intangibles</li>
+      <li><b>8</b> Investments</li>
+      <li><b>9</b> Liabilities</li>
+      <li><b>10</b> Shareholders' equity</li>
+      <li><b>11</b> Cash flows</li>
+    </ol>
+
+    <h2>How a quiz works</h2>
+    <ul>
+      <li>40 questions: 20 stand on their own, and 20 come in pairs, where a short case gives you a set of figures and asks two questions about it.</li>
+      <li>Each question has four options and one right answer.</li>
+      <li>Each question is worth half a mark, so the quiz is out of 20. Questions you leave blank count as wrong.</li>
+      <li>When you submit, you get your score and the full answer sheet. Wrong answers are marked in red, with the correct answer and a short explanation of how to get it.</li>
+    </ul>
+
+    <h2>How the questions are made</h2>
+    <p>Each quiz is drawn from a bank of 200 questions, about 33 per chapter, based on
+      <i>Financial Accounting</i>, 12th Global Edition (IFRS).</p>
+    <p>About 80 of them are twins of the book's Quick Check questions: the same topic, setup and method,
+      with new company names and numbers, so you practise the method instead of remembering an answer.
+      The rest are new questions in the same style that cover the other topics in each chapter, such as
+      impairment, leases, consolidation, payroll and the direct method for cash flows.</p>
+    <p>The questions were written with the help of an AI model (Claude). Every numerical answer was worked out
+      and then checked a second time with a script. If an answer still looks wrong to you, check it against the book.</p>
+    <p class="small">The book still teaches LIFO even though IFRS does not allow it, so a few LIFO questions are included.</p>
+
+    <button type="button" class="start big">Start a quiz</button>
   </section>
 
   <section id="score" hidden aria-live="polite">
     <p>Your score</p>
     <p class="total"><span id="total"></span> <small>/ 20</small></p>
     <p id="detail"></p>
-    <button type="button" class="start">Start a new quiz</button>
   </section>
 
   <form id="quiz" hidden></form>
 
-  <div id="end" hidden><button type="button" class="start">Start a new quiz</button></div>
+  <div id="end" hidden>
+    <button type="button" class="secondary" id="end-quiz">End quiz</button>
+    <button type="button" class="start">Take a new quiz</button>
+  </div>
 </main>
 
 <div id="bar" hidden>
@@ -204,13 +245,22 @@
     form.querySelectorAll('input').forEach(x => (x.disabled = true));
     form.classList.add('done');
     $('#total').textContent = String(right / 2);
-    $('#detail').textContent = `${right} of ${qs.length} correct. Wrong answers are marked in red, with the correct answer and a short explanation.`;
+    $('#detail').textContent = `${right} of ${qs.length} correct. Your answer sheet is below: wrong answers are marked in red, with the correct answer and a short explanation.`;
     $('#score').hidden = $('#end').hidden = false;
     $('#bar').hidden = true;
     window.scrollTo(0, 0);
   }
 
+  // End quiz: back to the landing page.
+  function endQuiz() {
+    form.replaceChildren();
+    form.hidden = $('#score').hidden = $('#end').hidden = $('#bar').hidden = true;
+    $('#intro').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
   document.querySelectorAll('.start').forEach(b => b.addEventListener('click', start));
+  $('#end-quiz').addEventListener('click', endQuiz);
   $('#submit').addEventListener('click', submit);
   form.addEventListener('change', updateCount);
 </script>
