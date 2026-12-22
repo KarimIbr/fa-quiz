@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Accounting practice quiz: chapters 6 to 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF3EC; --sheet: #FFFFFF; --rule: #C9DCCB; --ink: #1D2B3A; --muted: #55656F;
+    --ledger: #2F5D50; --right: #2E7D4F; --right-bg: #E3F1E7; --wrong: #B3261E; --wrong-bg: #FBE9E7;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 7rem; }
+  h1 { font-size: 2rem; line-height: 1.2; font-weight: 600; margin: 0 0 .6rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 38rem; }
+  .small { font-size: .9rem; color: var(--muted); }
+
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 6px; padding: .7rem 1.3rem; cursor: pointer;
+           background: var(--ledger); color: #fff; }
+  button:hover { filter: brightness(1.12); }
+  button:focus-visible, .opt:focus-within { outline: 3px solid #6E9BD1; outline-offset: 2px; }
+
+  /* Questions */
+  .q { background: var(--sheet); border: 0; border-left: 4px solid transparent; border-radius: 8px;
+       padding: 1.1rem 1.25rem 1rem; margin: 0 0 1rem; min-width: 0; }
+  .q legend { float: left; width: 100%; padding: 0 0 .6rem 2.1rem; position: relative; font-weight: 500; }
+  .q legend + * { clear: both; }
+  .num { position: absolute; left: 0; color: var(--ledger); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .opt { display: flex; gap: .65rem; align-items: flex-start; padding: .5rem .7rem; border-radius: 6px; margin: .1rem 0; cursor: pointer; }
+  form:not(.done) .opt:hover { background: var(--paper); }
+  .opt input { margin: .3rem 0 0; accent-color: var(--ledger); flex: none; }
+  .opt .txt { flex: 1; }
+
+  /* Situations: data table joined to its two questions by a left rule */
+  .sit { border-left: 3px solid var(--rule); padding-left: 1rem; margin: 2rem 0 1.5rem; }
+  .sit-head { font-weight: 600; color: var(--ledger); margin: 0 0 .5rem; }
+  .data { background: var(--sheet); border-top: 3px solid var(--ledger); border-radius: 0 0 8px 8px;
+          padding: .9rem 1.25rem; margin: 0 0 1rem; overflow-x: auto; }
+  .data p { margin: .35rem 0; }
+  .data table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: .25rem 0; }
+  .data th, .data td { padding: .3rem .75rem .3rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  .data th { font-weight: 600; }
+  .data .n { text-align: right; padding-left: 1.25rem; white-space: nowrap; }
+  .data th.n { white-space: normal; }
+
+  /* Review */
+  .done .opt { cursor: default; }
+  .done .q.is-right { border-left-color: var(--right); }
+  .done .q.is-wrong { border-left-color: var(--wrong); }
+  .opt.correct { background: var(--right-bg); }
+  .opt.picked { background: var(--wrong-bg); }
+  .tag { font-size: .8rem; font-weight: 600; white-space: nowrap; margin-top: .2rem; }
+  .correct .tag { color: var(--right); }
+  .picked .tag { color: var(--wrong); }
+  .note { color: var(--wrong); font-weight: 600; margin: .4rem 0 0; }
+  .why { margin: .75rem 0 0; padding: .7rem .9rem; background: var(--paper); border-radius: 6px; font-size: .95rem; }
+
+  /* Score: a ledger total, double-underlined */
+  #score { background: var(--sheet); border-radius: 8px; padding: 1.5rem 1.5rem 1.75rem; margin: 0 0 2rem; }
+  #score p { margin: 0; }
+  .total { font-size: 3.6rem; font-weight: 600; line-height: 1.1; margin: .2rem 0 1rem !important; font-variant-numeric: tabular-nums; }
+  .total span { border-bottom: 6px double var(--ink); padding-bottom: .05em; }
+  .total small { font-size: .45em; font-weight: 500; color: var(--muted); }
+  #detail { margin-bottom: 1.25rem !important; }
+
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; }
+  #bar div { max-width: 46rem; margin: 0 auto; padding: .7rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  #bar button { background: #fff; color: var(--ink); }
+  #end { margin-top: 2rem; }
+
+  @media (max-width: 540px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.6rem; }
+    .q { padding: 1rem .9rem .8rem; }
+    .sit { padding-left: .6rem; }
+    .data { padding: .8rem .75rem; font-size: .85rem; }
+    .data th, .data td { padding-right: .3rem; }
+    .data .n { padding-left: .5rem; }
+    .total { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Financial Accounting practice quiz</h1>
+
+  <section id="intro">
+    <p class="lede">40 multiple-choice questions drawn at random from a bank of 200, covering chapters 6 to 11:
+      inventory, PPE and intangibles, investments, liabilities, shareholders' equity and cash flows.
+      Twenty questions come in pairs that share one set of figures. Each question is worth half a mark, out of 20.</p>
+    <button type="button" class="start">Start a quiz</button>
+    <p class="small">Written in the style of the end-of-chapter Quick Check questions in <i>Financial Accounting</i>,
+      12th Global Edition (IFRS). Every quiz is a new random draw.</p>
+  </section>
+
+  <section id="score" hidden aria-live="polite">
+    <p>Your score</p>
+    <p class="total"><span id="total"></span> <small>/ 20</small></p>
+    <p id="detail"></p>
+    <button type="button" class="start">Start a new quiz</button>
+  </section>
+
+  <form id="quiz" hidden></form>
+
+  <div id="end" hidden><button type="button" class="start">Start a new quiz</button></div>
+</main>
+
+<div id="bar" hidden>
+  <div><span id="count"></span><button type="button" id="submit">Submit answers</button></div>
+</div>
+
+<script>window.QUESTIONS = [];</script>
+<script src="questions/ch6.js"></script>
+<script src="questions/ch7.js"></script>
+<script src="questions/ch8.js"></script>
+<script src="questions/ch9.js"></script>
+<script src="questions/ch10.js"></script>
+<script src="questions/ch11.js"></script>
+<script src="quiz.js"></script>
+<script>
+  const $ = s => document.querySelector(s);
+  const form = $('#quiz');
+  let qs = [];
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function card(q, i) {
+    const c = el('fieldset', 'q');
+    c.dataset.i = i;
+    const legend = el('legend');
+    legend.append(el('span', 'num', i + 1), el('span', null, q.q));
+    c.append(legend);
+    q.o.forEach((text, k) => {
+      const lab = el('label', 'opt');
+      const inp = el('input');
+      inp.type = 'radio'; inp.name = 'q' + i; inp.value = k;
+      lab.append(inp, el('span', 'txt', text));
+      c.append(lab);
+    });
+    return c;
+  }
+
+  function start() {
+    const items = buildQuiz(QUESTIONS);
+    qs = flatten(items);
+    form.replaceChildren();
+    form.classList.remove('done');
+    let n = 0;
+    for (const it of items) {
+      if (!it.s) { form.append(card(it, n++)); continue; }
+      const box = el('section', 'sit');
+      box.append(el('p', 'sit-head', `Use this information for questions ${n + 1} and ${n + 2}.`));
+      const data = el('div', 'data');
+      data.innerHTML = it.s; // situation data is our own trusted HTML (tables)
+      box.append(data);
+      it.qs.forEach(q => box.append(card(q, n++)));
+      form.append(box);
+    }
+    $('#intro').hidden = $('#score').hidden = $('#end').hidden = true;
+    form.hidden = $('#bar').hidden = false;
+    updateCount();
+    window.scrollTo(0, 0);
+  }
+
+  function updateCount() {
+    $('#count').textContent = `${form.querySelectorAll('input:checked').length} of ${qs.length} answered`;
+  }
+
+  function submit() {
+    const picks = qs.map((_, i) => {
+      const c = form.querySelector(`input[name="q${i}"]:checked`);
+      return c ? Number(c.value) : null;
+    });
+    const blanks = picks.filter(p => p === null).length;
+    if (blanks && !confirm(`You left ${blanks} question${blanks > 1 ? 's' : ''} unanswered. Unanswered questions count as wrong. Submit anyway?`)) return;
+
+    let right = 0;
+    qs.forEach((q, i) => {
+      const c = form.querySelector(`[data-i="${i}"]`);
+      const opts = c.querySelectorAll('.opt');
+      const ok = picks[i] === q.a;
+      if (ok) right++;
+      c.classList.add(ok ? 'is-right' : 'is-wrong');
+      opts[q.a].classList.add('correct');
+      opts[q.a].append(el('span', 'tag', ok ? 'Your answer' : 'Correct answer'));
+      if (ok) return;
+      if (picks[i] === null) c.append(el('p', 'note', 'Not answered'));
+      else { opts[picks[i]].classList.add('picked'); opts[picks[i]].append(el('span', 'tag', 'Your answer')); }
+      const why = el('p', 'why');
+      why.append(el('strong', null, 'Explanation: '), q.e);
+      c.append(why);
+    });
+
+    form.querySelectorAll('input').forEach(x => (x.disabled = true));
+    form.classList.add('done');
+    $('#total').textContent = String(right / 2);
+    $('#detail').textContent = `${right} of ${qs.length} correct. Wrong answers are marked in red, with the correct answer and a short explanation.`;
+    $('#score').hidden = $('#end').hidden = false;
+    $('#bar').hidden = true;
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.start').forEach(b => b.addEventListener('click', start));
+  $('#submit').addEventListener('click', submit);
+  form.addEventListener('change', updateCount);
+</script>
+</body>
+</html>
